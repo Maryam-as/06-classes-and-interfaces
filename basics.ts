@@ -24,3 +24,26 @@ const max = new User('Max', 39);
 const fred = new User('Fred', 26);
 
 console.log(max, fred);
+
+class User2 {
+  // If we omit public keyword here, it's still considered as public by default
+  public hobbies: string[] = [];
+
+  constructor(public name: string, private age: number) {}
+
+  greet() {
+    console.log('My age:' + this.age);
+  }
+}
+
+const mary = new User2('Mary', 42);
+
+// Properties that are marked as public may be accessed with . notation,
+// and can be reassigned
+mary.name = 'maryam';
+console.log(mary.name);
+
+// Properties that are marked as private are NOT accessible outside the class
+// Private properties can only be accessed from inside the class
+mary.age = 43; // Property 'age' is private and only accessible within class 'User2'.
+console.log(mary.age); // Property 'age' is private and only accessible within class 'User2'.
