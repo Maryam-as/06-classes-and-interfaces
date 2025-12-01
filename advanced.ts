@@ -40,7 +40,18 @@ class UserAdv2 {
   get fullName() {
     return this._firstName + ' ' + this._lastName;
   }
+
+  static eid = 'USER';
+
+  static greet() {
+    console.log('Hello!');
+  }
 }
+
+// static property & method
+// helpful for building utility classes with some utility methods
+console.log(UserAdv2.eid);
+UserAdv2.greet();
 
 const ryan = new UserAdv2();
 ryan.firstName = 'Ryan';
