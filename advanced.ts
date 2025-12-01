@@ -13,3 +13,36 @@ class UserAdv {
 
 const maximilan = new UserAdv('Max', 'Schawrzmuller');
 console.log(maximilan.fullName);
+
+/**
+ * Setters
+ */
+class UserAdv2 {
+  private _firstName: string = '';
+  private _lastName: string = '';
+
+  // A 'set' accessor must have exactly one parameter.
+  set firstName(name: string) {
+    if (name.trim() === '') {
+      throw new Error('Invalid name.');
+    }
+    this._firstName = name;
+  }
+
+  set lastName(name: string) {
+    if (name.trim() === '') {
+      throw new Error('Invalid name.');
+    }
+    this._lastName = name;
+  }
+
+  // A 'get' accessor must return a value.
+  get fullName() {
+    return this._firstName + ' ' + this._lastName;
+  }
+}
+
+const ryan = new UserAdv2();
+ryan.firstName = 'Ryan';
+ryan.lastName = '';
+console.log(ryan.fullName);
