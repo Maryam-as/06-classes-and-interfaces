@@ -27,9 +27,9 @@ console.log(max, fred);
 
 class User2 {
   // If we omit public keyword here, it's still considered as public by default
-  public hobbies: string[] = [];
+  readonly hobbies: string[] = [];
 
-  constructor(public name: string, private age: number) {}
+  constructor(public name: string, private readonly age: number) {}
 
   greet() {
     console.log('My age:' + this.age);
@@ -45,5 +45,12 @@ console.log(mary.name);
 
 // Properties that are marked as private are NOT accessible outside the class
 // Private properties can only be accessed from inside the class
-mary.age = 43; // Property 'age' is private and only accessible within class 'User2'.
-console.log(mary.age); // Property 'age' is private and only accessible within class 'User2'.
+// mary.age = 43; // Property 'age' is private and only accessible within class 'User2'.
+// console.log(mary.age); // Property 'age' is private and only accessible within class 'User2'.
+
+// readonly
+// mary.hobbies = ['swimming', 'travel', 'programming']; // Cannot assign to 'hobbies' because it is a read-only property.
+
+// push() works, because it's not assigning a new value to that property,
+// but instead it mutates the existing array in memory
+mary.hobbies.push('swimming');
