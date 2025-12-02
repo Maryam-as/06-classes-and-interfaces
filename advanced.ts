@@ -57,3 +57,17 @@ const ryan = new UserAdv2();
 ryan.firstName = 'Ryan';
 ryan.lastName = '';
 console.log(ryan.fullName);
+
+/**
+ * Inheritance
+ */
+class Employee extends UserAdv2 {
+  constructor(public jobTitle: string) {
+    super();
+    // super.firstName = 'Max';
+  }
+
+  work() {
+    // ...
+  }
+}
