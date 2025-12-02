@@ -50,9 +50,32 @@ user = {
 // One difference that could matter is a feature called ‘declaration merging’:
 // Which means when working with interfaces you can easily add extra properties or methods to
 // this object types by defining the same interface again
-interface Authenticatable {
-  role: string;
-}
+// interface Authenticatable {
+//   role: string;
+// }
 
 // Then we get this error in user object:
 // Property 'role' is missing in type '{ email: string; password: string; login(): void; logout(): void; }' but required in type 'Authenticatable'.
+
+/**
+ * Implementing Interfaces
+ */
+
+// We can also implement multiple interfaces separated by commas
+// We can use interfaces as contracts to force a class to have a certain shape
+// This class can include additional properties beyond those required by the interface
+class AuthenticatableUser implements Authenticatable {
+  constructor(
+    public userName: string,
+    public email: string,
+    public password: string
+  ) {}
+
+  login() {
+    // reach out to a database, check credentials, create a session
+  }
+
+  logout() {
+    // clear the session
+  }
+}
