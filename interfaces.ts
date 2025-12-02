@@ -88,3 +88,13 @@ function authenticate(user: Authenticatable) {
   // we are guaranteed to get a user object that has a login method
   user.login();
 }
+
+/**
+ * Extending Interfaces
+ */
+
+// Compared to declaration merging, when using the extents keyword, we're not touching the original
+// interface, instead we create a new additional interface which simply builds up on the other interface.
+interface AuthenticatableAdmin extends Authenticatable {
+  role: 'admin' | 'superadmin';
+}
