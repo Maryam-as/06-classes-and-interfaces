@@ -18,7 +18,7 @@ console.log(maximilan.fullName);
  * Setters
  */
 class UserAdv2 {
-  private _firstName: string = '';
+  protected _firstName: string = '';
   private _lastName: string = '';
 
   // A 'set' accessor must have exactly one parameter.
@@ -69,5 +69,10 @@ class Employee extends UserAdv2 {
 
   work() {
     // ...
+
+    // Property '_firstName' is private and only accessible within class 'UserAdv2'.
+    // solution: using 'protected' instead of 'private' in base class
+    console.log(this._firstName);
+    // super._firstName;
   }
 }
