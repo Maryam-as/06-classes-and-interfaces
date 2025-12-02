@@ -76,3 +76,27 @@ class Employee extends UserAdv2 {
     // super._firstName;
   }
 }
+
+/**
+ * Abstract Classes
+ */
+// abstract class is TypeScript exclusive, it does NOT exists in vanilla JavaScript
+// we can't directly instantiate abstract classes
+// abstract classes are meant to only work as base classes that other classes should inherit from
+abstract class UIElement {
+  constructor(public identifier: string) {}
+
+  clone(targetLocation: string) {
+    // the logic to duplicate the UI element
+  }
+}
+
+// let uiElement = new UIElement(); // Cannot create an instance of an abstract class.
+
+class SideDrawerElement extends UIElement {
+  constructor(public identifier: string, public position: 'left' | 'right') {
+    super(identifier);
+  }
+
+  // ...
+}
