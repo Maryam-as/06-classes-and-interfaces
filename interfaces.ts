@@ -79,3 +79,12 @@ class AuthenticatableUser implements Authenticatable {
     // clear the session
   }
 }
+
+/**
+ * Ensuring Base Types with Interfaces
+ */
+function authenticate(user: Authenticatable) {
+  // by assigning Authenticatable interface as a type for user parameter,
+  // we are guaranteed to get a user object that has a login method
+  user.login();
+}
