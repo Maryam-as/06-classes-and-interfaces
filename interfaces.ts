@@ -1,1 +1,15 @@
+/**
+ * Interfaces
+ */
 
+// interface is a TypeScript exclusive feature, it does NOT exists in vanilla JavaScript
+// Object type definitions & contracts that can be implemented by classes
+
+interface Authenticatable {
+  // object type definition
+  email: string;
+  password: string;
+
+  login(): void;
+  logout(): void;
+}
